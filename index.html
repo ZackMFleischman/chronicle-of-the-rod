@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap">
 <style>
 /* Layout: a solemn museum chronicle on a snowy night. Hero with the glowing relic,
-   the Hall of Bearers, the Covenant, then a two-column chronicle where a sticky
-   custody panel tracks the Rod as you scroll, then the chain of custody. Deliberately dark-only. */
+   the Covenant, then a two-column chronicle where a sticky custody panel tracks
+   the Rod as you scroll, then the chain of custody and the Hall of Bearers. Deliberately dark-only. */
 :root {
   --night: #0c1422;
   --night-2: #131f33;
@@ -384,18 +384,9 @@ img { max-width: 100%; }
     <div class="stat"><span class="n">1</span><span class="k">Horse head</span></div>
   </section>
 
-  <section class="sec" id="hall">
-    <div class="sec-head">
-      <p class="eyebrow">Article the First</p>
-      <h2>The Hall of Bearers</h2>
-      <p>Everyone the Rod has found, with the titles they earned, ranked by how many times it found them.</p>
-    </div>
-    <ol class="bearers" id="bearers"></ol>
-  </section>
-
   <section class="sec" id="covenant">
     <div class="sec-head">
-      <p class="eyebrow">Article the Second</p>
+      <p class="eyebrow">Article the First</p>
       <h2>The Covenant</h2>
       <p>The laws that govern the Rod. They have never been amended and they never will be.</p>
     </div>
@@ -414,7 +405,7 @@ img { max-width: 100%; }
 
   <section class="sec" id="chronicle">
     <div class="sec-head">
-      <p class="eyebrow">Article the Third</p>
+      <p class="eyebrow">Article the Second</p>
       <h2>The Passages</h2>
       <p>Every recorded handoff, in order. Where the archive is silent, we say so.</p>
     </div>
@@ -436,13 +427,22 @@ img { max-width: 100%; }
 
   <section class="sec" id="chain">
     <div class="sec-head">
-      <p class="eyebrow">Article the Fourth</p>
+      <p class="eyebrow">Article the Third</p>
       <h2>Chain of Custody</h2>
       <p>The full lineage in one breath.</p>
     </div>
     <ol class="chain" id="chainLine"></ol>
   </section>
 
+
+  <section class="sec" id="hall">
+    <div class="sec-head">
+      <p class="eyebrow">Article the Fourth</p>
+      <h2>The Hall of Bearers</h2>
+      <p>Everyone the Rod has found, with the titles they earned, ranked by how many times it found them.</p>
+    </div>
+    <ol class="bearers" id="bearers"></ol>
+  </section>
 
   <footer class="foot">
     <span>Maintained by the Secret Snowman Historical Society</span>
