@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The official, overly solemn history of the Secret Snowman Rod: every handoff since 2010, its disguises, and the Rules.">
+<meta property="og:title" content="The Chronicle of the Rod">
+<meta property="og:description" content="The official, overly solemn history of the Secret Snowman Rod: every handoff since 2010, its disguises, and the Rules.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c1422">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 24c-5 0-6 6-2 7 2 .5 4-.5 6-1.5 2 1 4 2 6 1.5 4-1 3-7-2-7z' fill='%2307080b' stroke='%23d9ae55' stroke-width='1.2'/%3E%3Crect x='12.5' y='3' width='7' height='23' rx='3.5' fill='%2307080b' stroke='%23d9ae55' stroke-width='1.2'/%3E%3Crect x='12' y='20' width='8' height='2.6' fill='%23c0383f'/%3E%3C/svg%3E">
+<title>Chronicle of the Rod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: a solemn museum chronicle on a snowy night. Hero with the glowing relic,
+   the Covenant, then a two-column chronicle where a sticky custody panel tracks
+   the Rod as you scroll, then the ledger of bearers. Deliberately dark-only. */
+:root {
+  --night: #0c1422;
+  --night-2: #131f33;
+  --night-3: #1b2a43;
+  --rule: #2b3d5c;
+  --snow: #eef2f8;
+  --frost: #a3b3cb;
+  --gold: #d9ae55;
+  --gold-dim: #8f7337;
+  --holly: #c0383f;
+  --rod: #07080b;
+
+  --display: "Grenze Gotisch", "Old English Text MT", "Times New Roman", serif;
+  --body: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--night);
+  background-image: radial-gradient(ellipse 120% 60% at 70% -10%, var(--night-3), transparent 60%);
+  color: var(--snow);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.page { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 44px); padding-block: 0 72px; }
+h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
+p { margin: 0; }
+a { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+}
+.mono { font-family: var(--mono); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
+  align-items: center; padding-block: clamp(40px, 8vw, 96px) 40px;
+}
+.hero h1 {
+  font-family: var(--display); font-weight: 700; font-size: clamp(52px, 9vw, 112px); line-height: 0.95; letter-spacing: 0.01em; color: var(--snow);
+  margin-block: 18px 22px; text-shadow: 0 0 40px rgba(217, 174, 85, 0.18);
+}
+.hero h1 .of { display: block; font-family: var(--body); font-style: italic; font-size: 0.32em; color: var(--gold); margin-block: 6px 2px; letter-spacing: 0.02em; }
+.lede { font-size: clamp(19px, 2.1vw, 23px); color: var(--frost); max-width: 34em; font-style: italic; }
+.lede b { color: var(--snow); font-style: normal; font-weight: 500; }
+
+.custody-now {
+  margin-top: 30px; display: grid; gap: 4px; padding: 16px 20px; border: 1px solid var(--gold-dim); border-radius: 3px;
+  background: linear-gradient(180deg, rgba(217,174,85,0.08), transparent); max-width: 30em;
+}
+.custody-now .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--frost); }
+.custody-now .who { font-size: 24px; }
+.custody-now .who strong { color: var(--gold); font-weight: 600; }
+.timer { font-family: var(--mono); font-size: clamp(22px, 3vw, 30px); font-variant-numeric: tabular-nums; color: var(--snow); letter-spacing: 0.02em; }
+.timer small { font-size: 13px; color: var(--frost); letter-spacing: 0.12em; text-transform: uppercase; margin-right: 10px; }
+
+.relic-stage { display: grid; justify-items: center; gap: 12px; position: relative; }
+.relic-btn {
+  appearance: none; background: none; border: 0; padding: 10px 30px; cursor: pointer; position: relative; color: inherit;
+}
+.relic-btn::before {
+  content: ""; position: absolute; inset: 8% 0 6%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(217,174,85,0.30), rgba(217,174,85,0.06) 60%, transparent);
+  animation: breathe 5s ease-in-out infinite;
+}
+.relic { width: clamp(140px, 20vw, 210px); height: auto; position: relative; display: block; animation: hover 6s ease-in-out infinite; }
+.relic .halo { animation: halo 3s ease-in-out infinite; transform-origin: 60px 22px; }
+.relic-btn.blessed .relic { animation: blessed 1.6s cubic-bezier(.2,.8,.2,1); }
+.relic-btn.blessed::before { animation: flare 1.8s ease-out; }
+.hallelujah {
+  position: absolute; top: 4%; left: 50%; translate: -50% 0; font-family: var(--display); font-size: clamp(30px, 4vw, 44px);
+  color: var(--gold); pointer-events: none; opacity: 0; white-space: nowrap; text-shadow: 0 0 18px rgba(217,174,85,0.6);
+}
+.hallelujah.go { animation: rise 2.4s ease-out; }
+.plinth {
+  font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--frost); text-align: center;
+  border-top: 1px solid var(--gold-dim); padding-top: 10px; max-width: 260px;
+}
+.plinth b { color: var(--snow); font-weight: 700; letter-spacing: 0.08em; }
+.behold { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+
+@keyframes hover { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes halo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes breathe { 0%,100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes blessed { 0% { transform: rotate(0) scale(1); } 40% { transform: rotate(380deg) scale(1.18); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes flare { 0% { opacity: 1; transform: scale(1); } 30% { transform: scale(1.6); opacity: 1; } 100% { transform: scale(1); opacity: .75; } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(20px) scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60px) scale(1.1); } }
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--rule); margin-block: 24px 0;
+}
+.stat { padding: 18px 16px; display: grid; gap: 2px; }
+.stat + .stat { border-left: 1px solid var(--rule); }
+.stat .n { font-family: var(--body); font-weight: 500; font-size: clamp(36px, 4.4vw, 52px); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.stat .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--frost); }
+
+/* ---------- Section heads ---------- */
+.sec { padding-block: clamp(56px, 8vw, 96px) 0; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 40em; }
+.sec-head h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; font-size: clamp(40px, 6vw, 68px); line-height: 1; }
+.sec-head p { color: var(--frost); font-style: italic; }
+
+/* ---------- Covenant ---------- */
+.covenant {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start;
+  background: var(--night-2); border: 1px solid var(--rule); border-radius: 3px; padding: clamp(22px, 4vw, 44px);
+  position: relative;
+}
+.covenant h3 { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.articles li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.articles .num { font-family: var(--body); font-weight: 500; font-size: 40px; color: var(--gold); line-height: 1; }
+.articles p { font-size: clamp(21px, 2.4vw, 27px); line-height: 1.35; }
+.covenant .src { margin-top: 24px; font-family: var(--mono); font-size: 12px; color: var(--frost); letter-spacing: 0.06em; }
+.seal {
+  width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #d9535a, var(--holly) 55%, #7d1f25);
+  box-shadow: inset 0 0 0 6px rgba(0,0,0,0.18), inset 0 0 0 9px rgba(255,255,255,0.08), 0 6px 18px rgba(0,0,0,0.45);
+  rotate: -12deg; color: #f6d9d9; font-family: var(--display); font-size: 40px; line-height: .9;
+}
+.seal small { display: block; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
+
+/* ---------- Chronicle ---------- */
+.chronicle { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.panel {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); display: grid; gap: 14px;
+  padding: 22px; background: var(--night-2); border: 1px solid var(--rule); border-radius: 3px;
+}
+.panel .mini { width: 74px; height: auto; justify-self: center; transition: transform .5s cubic-bezier(.2,.9,.3,1.4); }
+.panel .mini.handoff { animation: toss .7s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes toss { 0% { transform: translateX(0) rotate(0); } 40% { transform: translateX(26px) rotate(40deg) translateY(-14px); } 100% { transform: translateX(0) rotate(0); } }
+.panel .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--frost); }
+.panel .holder { font-family: var(--body); font-style: italic; font-size: 40px; line-height: 1; color: var(--gold); }
+.panel .meta { font-family: var(--mono); font-size: 13px; color: var(--frost); line-height: 1.5; }
+.panel .meta b { color: var(--snow); font-weight: 400; }
+.track { display: flex; flex-wrap: wrap; gap: 5px; }
+.track span { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--gold-dim); transition: background .3s; }
+.track span.on { background: var(--gold-dim); }
+.track span.now { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+.entries { list-style: none; margin: 0; padding: 0; display: grid; }
+.entry {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; padding-block: 30px;
+  border-top: 1px solid var(--rule); transition: opacity .4s;
+}
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry .numcol { display: grid; gap: 6px; align-content: start; }
+.entry .roman { font-family: var(--body); font-weight: 500; font-size: 26px; color: var(--gold); letter-spacing: 0.04em; line-height: 1; }
+.entry .date { font-family: var(--mono); font-size: 12.5px; color: var(--frost); line-height: 1.35; }
+.entry .body { display: grid; gap: 12px; min-width: 0; }
+.handoff-line { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.1; }
+.handoff-line .arrow { color: var(--gold); font-style: italic; font-size: 0.7em; margin-inline: 0.25em; }
+.handoff-line .to { font-weight: 600; }
+.conveyance {
+  justify-self: start; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--snow);
+  border: 1px dashed var(--gold-dim); padding: 4px 10px; border-radius: 2px;
+}
+.conveyance span { color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; margin-right: 8px; }
+.conveyance.unknown { color: var(--frost); border-color: var(--rule); }
+.entry .note { max-width: 36em; }
+.entry .remark { color: var(--frost); font-style: italic; max-width: 36em; }
+.entry .remark::before { content: "Curator’s note. "; font-style: normal; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim); }
+.entry.prologue .handoff-line, .entry.epilogue .handoff-line { font-style: italic; color: var(--frost); }
+.entry.current { background: linear-gradient(90deg, rgba(217,174,85,0.08), transparent 70%); }
+.entry.epilogue .handoff-line .to { color: var(--gold); }
+.badge {
+  justify-self: start; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 99px; background: var(--holly); color: #fbeaea;
+}
+.badge.gold { background: var(--gold); color: var(--night); }
+
+/* ---------- Chain of custody ---------- */
+.chain { list-style: none; margin: 0; padding: 0; display: grid; max-width: 26em; }
+.chain li { display: grid; grid-template-columns: 4.5em 22px minmax(0, 1fr); align-items: center; column-gap: 14px; min-height: 44px; }
+.chain .yr { font-family: var(--mono); font-size: 13px; color: var(--frost); text-align: right; font-variant-numeric: tabular-nums; }
+.chain .node { align-self: stretch; position: relative; display: grid; place-items: center; }
+.chain .node::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -1px 0; background: var(--gold-dim); }
+.chain li:first-child .node::before { top: 50%; }
+.chain li:last-child .node::before { bottom: 50%; }
+.chain .node i { position: relative; width: 11px; height: 11px; border-radius: 50%; background: var(--night); border: 2px solid var(--gold); }
+.chain .nm { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.2; }
+.chain .craig .nm { color: var(--gold); font-weight: 600; }
+.chain .craig .node i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.chain .zack .nm { font-style: italic; }
+.chain .q .nm { font-family: var(--display); color: var(--holly); }
+.chain .q .node i { border-color: var(--holly); border-style: dashed; }
+
+/* ---------- Hall of Bearers ---------- */
+.ledger-wrap { overflow-x: auto; }
+.ledger { width: 100%; border-collapse: collapse; min-width: 560px; }
+.ledger th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--frost); padding: 0 14px 12px 0; border-bottom: 1px solid var(--gold-dim); }
+.ledger td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.ledger .nm { font-size: 24px; white-space: nowrap; }
+.ledger .ct { font-family: var(--body); font-weight: 500; font-size: 30px; color: var(--gold); width: 1%; white-space: nowrap; padding-right: 22px; font-variant-numeric: tabular-nums; }
+.ledger .yrs { font-family: var(--mono); font-size: 13.5px; color: var(--frost); white-space: nowrap; }
+.ledger .hon { font-style: italic; color: var(--frost); }
+.ledger tr.top .nm { color: var(--gold); font-weight: 600; }
+.ledger tr.zero .ct { color: var(--holly); }
+
+/* ---------- Footer ---------- */
+.foot { margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; color: var(--frost); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .relic-stage { order: -1; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat:nth-child(4) { border-left: 0; }
+  .stat:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .chronicle { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .panel {
+    top: env(safe-area-inset-top, 0px); z-index: 5; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    gap: 2px 14px; padding: 10px 14px; margin-inline: calc(-1 * clamp(16px, 4vw, 44px)); border-inline: 0; border-radius: 0;
+    background: color-mix(in srgb, var(--night-2) 92%, transparent); backdrop-filter: blur(6px);
+  }
+  .panel .mini { width: 26px; grid-row: span 2; }
+  .panel .label, .panel .track, .panel .meta-extra { display: none; }
+  .panel .holder { font-size: 24px; }
+  .panel .meta { font-size: 12px; }
+  .covenant { grid-template-columns: minmax(0, 1fr); }
+  .seal { position: absolute; top: -26px; right: 14px; width: 84px; height: 84px; font-size: 30px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 18px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(n) { border-left: 0; border-top: 0; }
+  .stat:nth-child(even) { border-left: 1px solid var(--rule); }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .stat:last-child { grid-column: span 2; border-left: 0; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .entry .numcol { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 12px; }
+  .articles li { grid-template-columns: 40px minmax(0, 1fr); }
+  .articles .num { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rodShade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#22252e"/>
+      <stop offset="0.28" stop-color="#3a3f4c"/>
+      <stop offset="0.45" stop-color="#101217"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#d9ae55" flood-opacity="0.55"/>
+    </filter>
+    <symbol id="rod" viewBox="0 0 120 220">
+      <ellipse class="halo" cx="60" cy="22" rx="30" ry="8" fill="none" stroke="#d9ae55" stroke-width="4"/>
+      <g filter="url(#glow)">
+        <path d="M46 146 C28 148 20 168 27 186 C33 200 52 202 60 194 C68 202 87 200 93 186 C100 168 92 148 74 146 Z" fill="url(#rodShade)"/>
+        <path d="M60 193 Q58 184 60 174" fill="none" stroke="#2c303a" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="40" y="44" width="40" height="128" rx="20" fill="url(#rodShade)"/>
+        <path d="M42 74 Q60 82 78 74" fill="none" stroke="#3a3f4c" stroke-width="2"/>
+        <rect x="47" y="56" width="6" height="92" rx="3" fill="#ffffff" fill-opacity="0.14"/>
+        <ellipse cx="35" cy="178" rx="4" ry="7" fill="#ffffff" fill-opacity="0.1"/>
+      </g>
+      <g class="ribbon">
+        <path d="M57 146 L49 163 L54 161 L57 166 L61 148 Z" fill="#9c2a31"/>
+        <path d="M63 146 L71 163 L66 161 L63 166 L59 148 Z" fill="#b8323a"/>
+        <rect x="38.5" y="137" width="43" height="10" rx="3" fill="#c0383f"/>
+        <rect x="38.5" y="137" width="43" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.18"/>
+        <path d="M60 142 C47 126 31 134 42 146 C48 152 55 148 60 142 Z" fill="#d0434b"/>
+        <path d="M60 142 C73 126 89 134 78 146 C72 152 65 148 60 142 Z" fill="#c0383f"/>
+        <path d="M58 140 C50 133 42 135 45 141" fill="none" stroke="#8e2329" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M62 140 C70 133 78 135 75 141" fill="none" stroke="#8e2329" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="60" cy="142" rx="5.5" ry="5" fill="#a92e35"/>
+        <ellipse cx="58.5" cy="140.5" rx="2" ry="1.4" fill="#ffffff" fill-opacity="0.3"/>
+      </g>
+      <path d="M100 58 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#eef2f8"/>
+      <path d="M16 120 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#d9ae55"/>
+      <path d="M104 150 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#eef2f8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="page">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">The Secret Snowman Historical Society presents</p>
+      <h1>The Chronicle <span class="of">of the</span> Rod</h1>
+      <p class="lede">A complete and faithful account of <b>the Black Dildo</b>: the secret extra gift of every Secret Snowman, its bearers, and its many disguises, from its birthday origins to the present day.</p>
+
+      <div class="custody-now" aria-live="polite">
+        <span class="label">Current custodian</span>
+        <span class="who"><strong>Craig</strong>, received from Kelsey on Dec 14, 2025, hidden in a bunny backpack</span>
+        <span class="timer"><small>Held for</small><span id="timer">364 days 00:00:00</span></span>
+      </div>
+    </div>
+
+    <div class="relic-stage">
+      <button class="relic-btn" id="relicBtn" type="button" aria-label="Behold the Rod">
+        <svg class="relic" viewBox="0 0 120 220" role="img" aria-label="The Rod, glowing, with a halo"><use href="#rod"/></svg>
+        <span class="hallelujah" id="hallelujah" aria-hidden="true">Hallelujah</span>
+      </button>
+      <span class="behold">Click to behold</span>
+      <p class="plinth"><b>THE ROD</b><br>Black, silicone, enduring.<br>In circulation since 2010</p>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="By the numbers">
+    <div class="stat"><span class="n">17</span><span class="k">Handoffs</span></div>
+    <div class="stat"><span class="n">13</span><span class="k">Bearers</span></div>
+    <div class="stat"><span class="n">16</span><span class="k">Secret Snowmen</span></div>
+    <div class="stat"><span class="n">3</span><span class="k">Times to Craig</span></div>
+    <div class="stat"><span class="n">1</span><span class="k">Horse head</span></div>
+  </section>
+
+  <section class="sec" id="covenant">
+    <div class="sec-head">
+      <p class="eyebrow">Article the First</p>
+      <h2>The Covenant</h2>
+      <p>The laws that govern the Rod. They have never been amended and they never will be.</p>
+    </div>
+    <div class="covenant">
+      <div>
+        <h3>The Dildo Rules</h3>
+        <ol class="articles">
+          <li><span class="num">I</span><p>You do not have to give it to the person you are assigned.</p></li>
+          <li><span class="num">II</span><p>If you do give it to the person you are assigned, you still have to get them a real gift.</p></li>
+        </ol>
+        <p class="src">Source: the founding document. Reproduced verbatim.</p>
+      </div>
+      <div class="seal" aria-hidden="true"><div>SS<small>Est. 2009</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="chronicle">
+    <div class="sec-head">
+      <p class="eyebrow">Article the Second</p>
+      <h2>The Passages</h2>
+      <p>Every recorded handoff, in order. Where the archive is silent, we say so.</p>
+    </div>
+
+    <div class="chronicle">
+      <aside class="panel" aria-live="polite">
+        <svg class="mini" id="mini" viewBox="0 0 120 220" aria-hidden="true"><use href="#rod"/></svg>
+        <span class="label">In the custody of</span>
+        <span class="holder" id="pHolder">Nobody yet</span>
+        <span class="meta" id="pMeta">Dec 17, 2009 · <b>The world is innocent</b></span>
+        <span class="meta meta-extra" id="pPass">Before the first passage</span>
+        <div class="track" id="pTrack" aria-hidden="true"></div>
+      </aside>
+
+      <ol class="entries" id="entries"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="chain">
+    <div class="sec-head">
+      <p class="eyebrow">Article the Third</p>
+      <h2>Chain of Custody</h2>
+      <p>The full lineage in one breath.</p>
+    </div>
+    <ol class="chain" id="chainLine"></ol>
+  </section>
+
+  <section class="sec" id="hall">
+    <div class="sec-head">
+      <p class="eyebrow">Article the Fourth</p>
+      <h2>The Hall of Bearers</h2>
+      <p>Everyone who has ever received the Rod, ranked by how many times it found them.</p>
+    </div>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead><tr><th>Times</th><th>Bearer</th><th>Years</th><th>Honorific</th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Maintained by the Secret Snowman Historical Society</span>
+    <span>Archive current through Dec 14, 2025 · Passage XVIII pending</span>
+  </footer>
+</main>
+
+<script>
+// The archive. To add a year: append a passage and move `current` to it.
+const PASSAGES = [
+  { from: "Zack", to: "Devin", date: "c. 2010", season: "Date unknown", method: "A birthday present",
+    note: "The genesis. Zack gave it to Devin for his birthday. The original record reads “for his birthday??” and both question marks are preserved here.",
+    remark: "Zack set all of this in motion and has never once received it back.", badge: "The Origin" },
+  { from: "Devin", to: "Michelle", date: "Dec 16, 2010", method: null,
+    note: "The first handoff at a Secret Snowman. The tradition begins here.",
+    remark: "Michelle would see it again eleven years later." },
+  { from: "Michelle", to: "Greg", date: "Dec 15, 2011", method: "Just in a box",
+    note: "It was just in a box. Greg thought it was his only present. In fact, someone else had him, and a real gift was on its way.",
+    remark: "Rule II exists so that no one ever has to be Greg again." },
+  { from: "Greg", to: "Luis", date: "2012", method: null,
+    note: "No further details survive.",
+    remark: "2012 was supposed to be the end of the world. Instead, Luis got the Rod." },
+  { from: "Luis", to: "Jeff", date: "Dec 15, 2013", method: "Christmas dinner and a White Elephant",
+    note: "That year we did Christmas dinner and a White Elephant, and everyone was mad about it.",
+    remark: "A rare change of format. The people did not approve." },
+  { from: "Jeff", to: "Russ", date: "2014", method: null,
+    note: "The archive falls silent.",
+    remark: "A quiet year. Too quiet." },
+  { from: "Russ", to: "Craig", date: "2015", method: "Glued to a horse head",
+    note: "The Rod was glued to a horse head.",
+    remark: "Craig’s first custody. It would not be his last." },
+  { from: "Craig", to: "Jack", date: "Dec 6, 2016", method: null,
+    note: "Craig lets it go.",
+    remark: "He would get it back in 368 days." },
+  { from: "Jack", to: "Craig", date: "Dec 9, 2017", method: null,
+    note: "Jack sends it straight back to Craig.",
+    remark: "The Rod remembers." },
+  { from: "Craig", to: "Devin", date: "Dec 14, 2018", method: null,
+    note: "Devin, the very first bearer, receives it a second time.",
+    remark: "Eight years later. Still not his birthday." },
+  { from: "Devin", to: "Mitch", date: "Jan 4, 2020", method: "Snake in a can",
+    note: "It was a “snake in a can.” The 2019 exchange slipped into the new year.",
+    remark: "Nothing else of note happened in 2020." },
+  { from: "Mitch", to: "Jered", date: "Jan 2, 2021", method: "Doorstep delivery, recipient randomized",
+    note: "The pandemic year. Mitch randomized who got the Rod, wrapped many presents for everyone, and delivered them to each house.",
+    remark: "Every household got a package. Only one household got the Rod.", badge: "Pandemic edition" },
+  { from: "Jered", to: "Michelle", date: "Dec 2021", method: "Caged, with a combination lock",
+    note: "Jered also randomized the recipient, and put the Rod in a cage with a combination lock.",
+    remark: "The Rod’s first time behind bars. Michelle becomes the third person to hold it twice." },
+  { from: "Michelle", to: "Jolene", date: "Dec 16, 2022", method: "Inside a teddy bear’s underwear",
+    note: "It was stuffed inside a teddy bear’s underwear.",
+    remark: "Concealment standards were permanently raised." },
+  { from: "Jolene", to: "Liz", date: "Dec 16, 2023", method: "With a grow-a-weiner kit",
+    note: "It came with a grow-a-weiner kit.",
+    remark: "The first year the Rod came with accessories." },
+  { from: "Liz", to: "Kelsey", date: "Dec 15, 2024", method: "Dressed in a fancy white dress",
+    note: "It was dressed up in a fancy white dress.",
+    remark: "Its first formal occasion. It has never looked better." },
+  { from: "Kelsey", to: "Craig", date: "Dec 14, 2025", method: "Hidden in a bunny backpack",
+    note: "It was hidden in a bunny backpack.",
+    remark: "Craig’s third custody, more than anyone. Scholars have stopped asking why.", badge: "Current custodian", current: true },
+];
+
+const HONORIFICS = {
+  Craig: "Thrice-Chosen. Keeper of the Rod.",
+  Devin: "First Bearer. The Birthday Boy.",
+  Michelle: "Twice-Blessed. Mistress of Concealment.",
+  Greg: "Believed it was his only present",
+  Luis: "Bearer of the Apocalypse Year",
+  Jeff: "Survivor of the White Elephant",
+  Russ: "Master of the Horse Head",
+  Jack: "The Boomerang",
+  Mitch: "Snake Handler",
+  Jered: "Pandemic Bearer, later Jailer",
+  Jolene: "Smuggler of the Teddy Bear",
+  Liz: "Patron of the Grow Kit",
+  Kelsey: "Couturier of the White Dress",
+  Zack: "The Originator. Has never received it. Yet.",
+};
+
+const ROMAN = n => [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((s,[v,r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const TOTAL = PASSAGES.length;
+
+// ----- Passages -----
+const list = document.getElementById("entries");
+const parts = [];
+parts.push(`
+  <li class="entry prologue" data-i="-1">
+    <div class="numcol"><span class="roman">—</span><span class="date">Dec 17, 2009</span></div>
+    <div class="body">
+      <p class="handoff-line">The Inaugural Secret Snowman</p>
+      <span class="conveyance unknown"><span>Conveyance</span>None. There was no Rod.</span>
+      <p class="note">The first Secret Snowman is held. Gifts are exchanged. No dildo is involved.</p>
+      <p class="remark">A simpler, more innocent time.</p>
+    </div>
+  </li>`);
+PASSAGES.forEach((p, i) => {
+  parts.push(`
+  <li class="entry${p.current ? " current" : ""}" data-i="${i}">
+    <div class="numcol"><span class="roman">${ROMAN(i + 1)}</span><span class="date">${esc(p.date)}</span></div>
+    <div class="body">
+      ${p.badge ? `<span class="badge${p.current ? " gold" : ""}">${esc(p.badge)}</span>` : ""}
+      <p class="handoff-line">${esc(p.from)}<span class="arrow">to</span><span class="to">${esc(p.to)}</span></p>
+      <span class="conveyance${p.method ? "" : " unknown"}"><span>Conveyance</span>${p.method ? esc(p.method) : "Not recorded"}</span>
+      <p class="note">${esc(p.note)}</p>
+      <p class="remark">${esc(p.remark)}</p>
+    </div>
+  </li>`);
+});
+const last = PASSAGES[TOTAL - 1];
+parts.push(`
+  <li class="entry epilogue" data-i="${TOTAL}">
+    <div class="numcol"><span class="roman">${ROMAN(TOTAL + 1)}</span><span class="date">Dec 2026</span></div>
+    <div class="body">
+      <span class="badge">Unwritten</span>
+      <p class="handoff-line">${esc(last.to)}<span class="arrow">to</span><span class="to">???</span></p>
+      <span class="conveyance unknown"><span>Conveyance</span>To be determined</span>
+      <p class="note">${esc(last.to)} must now give it up. Under Rule I, it can go to anyone. Under Rule II, if it goes to his assigned person, they still get a real gift.</p>
+      <p class="remark">Whoever you are, check your gifts carefully this year.</p>
+    </div>
+  </li>`);
+list.innerHTML = parts.join("");
+
+// ----- Custody panel follows the scroll -----
+const track = document.getElementById("pTrack");
+track.innerHTML = PASSAGES.map(() => "<span></span>").join("");
+const dots = [...track.children];
+const pHolder = document.getElementById("pHolder");
+const pMeta = document.getElementById("pMeta");
+const pPass = document.getElementById("pPass");
+const mini = document.getElementById("mini");
+let active = null;
+
+function setPanel(i) {
+  if (i === active) return;
+  active = i;
+  if (i < 0) {
+    pHolder.textContent = "Nobody yet";
+    pMeta.innerHTML = "Dec 17, 2009 · <b>The world is innocent</b>";
+    pPass.textContent = "Before the first passage";
+  } else if (i >= TOTAL) {
+    pHolder.textContent = "???";
+    pMeta.innerHTML = `Dec 2026 · <b>From ${esc(last.to)}</b>`;
+    pPass.textContent = `Passage ${ROMAN(TOTAL + 1)}, pending`;
+  } else {
+    const p = PASSAGES[i];
+    pHolder.textContent = p.to;
+    pMeta.innerHTML = `${esc(p.date)} · from <b>${esc(p.from)}</b>`;
+    pPass.textContent = `Passage ${ROMAN(i + 1)} of ${ROMAN(TOTAL)}`;
+  }
+  dots.forEach((d, k) => { d.className = k < i ? "on" : k === i ? "now" : ""; });
+  mini.classList.remove("handoff"); void mini.getBoundingClientRect(); mini.classList.add("handoff");
+}
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setPanel(Number(e.target.dataset.i)); });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  list.querySelectorAll(".entry").forEach(el => io.observe(el));
+}
+
+// ----- Chain of custody -----
+const chain = [
+  { name: PASSAGES[0].from, yr: "Origin" },
+  ...PASSAGES.map(p => ({ name: p.to, yr: p.date.match(/\d{4}/)[0] })),
+];
+document.getElementById("chainLine").innerHTML =
+  chain.map(c => `<li class="${c.name === "Craig" ? "craig" : ""}${c.name === "Zack" ? "zack" : ""}"><span class="yr">${esc(c.yr)}</span><span class="node"><i></i></span><span class="nm">${esc(c.name)}</span></li>`).join("")
+  + '<li class="q"><span class="yr">2026</span><span class="node"><i></i></span><span class="nm">?</span></li>';
+
+// ----- Hall of Bearers -----
+const tally = new Map();
+PASSAGES.forEach((p, i) => {
+  const yr = p.date.match(/\d{4}/)[0];
+  const t = tally.get(p.to) || { name: p.to, years: [], first: i };
+  t.years.push(p.date.startsWith("c.") ? "c. " + yr : yr);
+  tally.set(p.to, t);
+});
+const rows = [...tally.values()].sort((a, b) => b.years.length - a.years.length || a.first - b.first);
+const maxCt = rows[0].years.length;
+rows.push({ name: PASSAGES[0].from, years: [], zero: true });
+document.getElementById("ledger").innerHTML = rows.map(r => `
+  <tr class="${r.years.length === maxCt ? "top" : ""}${r.zero ? " zero" : ""}">
+    <td class="ct">${r.years.length}</td>
+    <td class="nm">${esc(r.name)}</td>
+    <td class="yrs">${r.years.length ? r.years.join(", ") : "Never"}</td>
+    <td class="hon">${esc(HONORIFICS[r.name] || "")}</td>
+  </tr>`).join("");
+
+// ----- Live custody timer -----
+const since = new Date(2025, 11, 14, 18, 0, 0);
+const timerEl = document.getElementById("timer");
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  let s = Math.max(0, Math.floor((Date.now() - since) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400;
+  const h = Math.floor(s / 3600); s %= 3600;
+  const m = Math.floor(s / 60); s %= 60;
+  timerEl.textContent = `${d} days ${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+tick(); setInterval(tick, 1000);
+
+// ----- Behold: spin, glow, sparks -----
+const relicBtn = document.getElementById("relicBtn");
+const hal = document.getElementById("hallelujah");
+relicBtn.addEventListener("click", () => {
+  relicBtn.classList.remove("blessed"); hal.classList.remove("go");
+  void relicBtn.offsetWidth;
+  relicBtn.classList.add("blessed"); hal.classList.add("go");
+  burst();
+});
+
+// ----- Snow -----
+const cv = document.getElementById("snow");
+const cx = cv.getContext("2d");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, flakes = [], sparks = [];
+function size() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(160, W * H / 9000));
+  // Every 20th flake is a Rod (5%), with at least 3 on screen.
+  const every = Math.min(20, Math.max(2, Math.floor(n / 3)));
+  flakes = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + 0.6, v: Math.random() * 0.6 + 0.25, p: Math.random() * 6.28, rod: i % every === 0, a: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.02 }));
+}
+function burst() {
+  if (reduce) return;
+  const r = relicBtn.getBoundingClientRect();
+  const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+  for (let k = 0; k < 70; k++) {
+    const a = Math.random() * 6.28, s = Math.random() * 6 + 2;
+    sparks.push({ x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, r: Math.random() * 2.5 + 1, gold: Math.random() < 0.6 });
+  }
+}
+// A tiny falling Rod: rounded shaft and balls, with a faint gold rim so it reads on the night sky.
+function rodPath() {
+  cx.beginPath();
+  // balls: one sack with a slight cleft at the bottom
+  cx.moveTo(2, 3);
+  cx.bezierCurveTo(4.2, 3.2, 5, 5.8, 4.1, 7.7);
+  cx.bezierCurveTo(3.2, 9.4, 1, 9.5, 0, 8.6);
+  cx.bezierCurveTo(-1, 9.5, -3.2, 9.4, -4.1, 7.7);
+  cx.bezierCurveTo(-5, 5.8, -4.2, 3.2, -2, 3);
+  cx.closePath();
+  // shaft (same winding as the sack so the overlap fills solid)
+  cx.moveTo(-2.5, 5); cx.lineTo(-2.5, -7); cx.arc(0, -7, 2.5, Math.PI, 0); cx.lineTo(2.5, 5); cx.closePath();
+}
+function drawRod(f) {
+  const k = 1.2 + f.r * 0.3;
+  cx.save(); cx.translate(f.x, f.y); cx.rotate(f.a); cx.scale(k, k);
+  // Stroke the gold rim first, then fill on top so only the outer silhouette shows.
+  rodPath(); cx.lineWidth = 3.5 / k; cx.lineJoin = "round"; cx.strokeStyle = "rgba(217,174,85,0.9)"; cx.stroke();
+  rodPath(); cx.fillStyle = "#07080b"; cx.fill("nonzero");
+  // the gift ribbon: a band at the base and a little bow
+  cx.fillStyle = "#c0383f";
+  cx.fillRect(-2.7, 1.6, 5.4, 1.5);
+  cx.beginPath();
+  cx.moveTo(0, 2.3); cx.bezierCurveTo(-1.4, 0.2, -4, 0.6, -3.3, 2.6); cx.bezierCurveTo(-2.7, 3.9, -1, 3.4, 0, 2.3);
+  cx.moveTo(0, 2.3); cx.bezierCurveTo(1.4, 0.2, 4, 0.6, 3.3, 2.6); cx.bezierCurveTo(2.7, 3.9, 1, 3.4, 0, 2.3);
+  cx.fillStyle = "#e0505a"; cx.fill();
+  cx.beginPath(); cx.arc(0, 2.3, 0.8, 0, 6.28); cx.fillStyle = "#a92e35"; cx.fill();
+  cx.restore();
+}
+function frame(t) {
+  cx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    if (!reduce) { f.y += f.v; f.x += Math.sin(t / 1800 + f.p) * 0.35; f.a += f.spin; if (f.y > H + 12) { f.y = -12; f.x = Math.random() * W; } }
+    if (f.rod) { drawRod(f); continue; }
+    cx.fillStyle = "rgba(238,242,248,0.75)";
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+  }
+  sparks = sparks.filter(s => s.life > 0);
+  for (const s of sparks) {
+    s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.vx *= 0.98; s.life -= 0.012;
+    cx.fillStyle = s.gold ? `rgba(217,174,85,${s.life})` : `rgba(238,242,248,${s.life})`;
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fill();
+  }
+  if (!reduce || sparks.length) requestAnimationFrame(frame);
+}
+size(); window.addEventListener("resize", size);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
