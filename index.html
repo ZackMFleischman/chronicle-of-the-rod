@@ -354,7 +354,7 @@ img { max-width: 100%; }
   </header>
 
   <section class="stats" aria-label="By the numbers">
-    <div class="stat"><span class="n">17</span><span class="k">Handoffs</span></div>
+    <div class="stat"><span class="n">16</span><span class="k">Official handoffs</span></div>
     <div class="stat"><span class="n">13</span><span class="k">Bearers</span></div>
     <div class="stat"><span class="n">16</span><span class="k">Secret Snowmen</span></div>
     <div class="stat"><span class="n">3</span><span class="k">Times to Craig</span></div>
@@ -426,18 +426,18 @@ img { max-width: 100%; }
 
   <footer class="foot">
     <span>Maintained by the Secret Snowman Historical Society</span>
-    <span>Archive current through Dec 14, 2025 · Passage XVIII pending</span>
+    <span>Archive current through Dec 14, 2025 · Passage XVII pending</span>
   </footer>
 </main>
 
 <script>
 // The archive. To add a year: append a passage and move `current` to it.
 const PASSAGES = [
-  { from: "Zack", to: "Devin", date: "c. 2010", season: "Date unknown", method: "A birthday present",
-    note: "The genesis. Zack gave it to Devin for his birthday. The original record reads “for his birthday??” and both question marks are preserved here.",
-    remark: "Zack set all of this in motion and has never once received it back.", badge: "The Origin" },
+  { from: "Zack", to: "Devin", date: "c. 2010", era: "B.C.", method: "A birthday present",
+    note: "The genesis, before the Rod belonged to Secret Snowman. Zack gave it to Devin for his birthday. The original record reads “for his birthday??” and both question marks are preserved here.",
+    remark: "Historians call this period B.C., Before Cock. Zack set all of this in motion and has never once received it back.", badge: "The Origin" },
   { from: "Devin", to: "Michelle", date: "Dec 16, 2010", method: null,
-    note: "The first handoff at a Secret Snowman. The tradition begins here.",
+    note: "The first official handoff at a Secret Snowman. The tradition begins here.",
     remark: "Michelle would see it again eleven years later." },
   { from: "Michelle", to: "Greg", date: "Dec 15, 2011", method: "Just in a box",
     note: "It was just in a box. Greg thought it was his only present. In fact, someone else had him, and a real gift was on its way.",
@@ -506,6 +506,7 @@ const HONORIFICS = {
 const ROMAN = n => [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((s,[v,r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const TOTAL = PASSAGES.length;
+const OFFICIAL = TOTAL - 1; // passage I is Devin to Michelle; the birthday gift is B.C.
 
 // ----- Passages -----
 const list = document.getElementById("entries");
@@ -523,7 +524,7 @@ parts.push(`
 PASSAGES.forEach((p, i) => {
   parts.push(`
   <li class="entry${p.current ? " current" : ""}" data-i="${i}">
-    <div class="numcol"><span class="roman">${ROMAN(i + 1)}</span><span class="date">${esc(p.date)}</span></div>
+    <div class="numcol"><span class="roman">${p.era ? esc(p.era) : ROMAN(i)}</span><span class="date">${esc(p.date)}${p.era ? "<br>Before Cock" : ""}</span></div>
     <div class="body">
       ${p.badge ? `<span class="badge${p.current ? " gold" : ""}">${esc(p.badge)}</span>` : ""}
       <p class="handoff-line">${esc(p.from)}<span class="arrow">to</span><span class="to">${esc(p.to)}</span></p>
@@ -536,7 +537,7 @@ PASSAGES.forEach((p, i) => {
 const last = PASSAGES[TOTAL - 1];
 parts.push(`
   <li class="entry epilogue" data-i="${TOTAL}">
-    <div class="numcol"><span class="roman">${ROMAN(TOTAL + 1)}</span><span class="date">Dec 2026</span></div>
+    <div class="numcol"><span class="roman">${ROMAN(OFFICIAL + 1)}</span><span class="date">Dec 2026</span></div>
     <div class="body">
       <span class="badge">Unwritten</span>
       <p class="handoff-line">${esc(last.to)}<span class="arrow">to</span><span class="to">???</span></p>
@@ -549,7 +550,7 @@ list.innerHTML = parts.join("");
 
 // ----- Custody panel follows the scroll -----
 const track = document.getElementById("pTrack");
-track.innerHTML = PASSAGES.map(() => "<span></span>").join("");
+track.innerHTML = "<span></span>".repeat(OFFICIAL);
 const dots = [...track.children];
 const pHolder = document.getElementById("pHolder");
 const pMeta = document.getElementById("pMeta");
@@ -567,14 +568,14 @@ function setPanel(i) {
   } else if (i >= TOTAL) {
     pHolder.textContent = "???";
     pMeta.innerHTML = `Dec 2026 · <b>From ${esc(last.to)}</b>`;
-    pPass.textContent = `Passage ${ROMAN(TOTAL + 1)}, pending`;
+    pPass.textContent = `Passage ${ROMAN(OFFICIAL + 1)}, pending`;
   } else {
     const p = PASSAGES[i];
     pHolder.textContent = p.to;
     pMeta.innerHTML = `${esc(p.date)} · from <b>${esc(p.from)}</b>`;
-    pPass.textContent = `Passage ${ROMAN(i + 1)} of ${ROMAN(TOTAL)}`;
+    pPass.textContent = p.era ? "Before Cock (B.C.)" : `Passage ${ROMAN(i)} of ${ROMAN(OFFICIAL)}`;
   }
-  dots.forEach((d, k) => { d.className = k < i ? "on" : k === i ? "now" : ""; });
+  dots.forEach((d, k) => { d.className = k + 1 < i ? "on" : k + 1 === i ? "now" : ""; });
   mini.classList.remove("handoff"); void mini.getBoundingClientRect(); mini.classList.add("handoff");
 }
 if ("IntersectionObserver" in window) {
@@ -586,7 +587,7 @@ if ("IntersectionObserver" in window) {
 
 // ----- Chain of custody -----
 const chain = [
-  { name: PASSAGES[0].from, yr: "Origin" },
+  { name: PASSAGES[0].from, yr: "B.C." },
   ...PASSAGES.map(p => ({ name: p.to, yr: p.date.match(/\d{4}/)[0] })),
 ];
 document.getElementById("chainLine").innerHTML =
