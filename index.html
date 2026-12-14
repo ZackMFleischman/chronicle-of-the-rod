@@ -603,12 +603,24 @@ function setPanel(i) {
   dots.forEach((d, k) => { d.className = k + 1 < i ? "on" : k + 1 === i ? "now" : ""; });
   mini.classList.remove("handoff"); void mini.getBoundingClientRect(); mini.classList.add("handoff");
 }
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) setPanel(Number(e.target.dataset.i)); });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  list.querySelectorAll(".entry").forEach(el => io.observe(el));
+// The panel shows whoever's entry has reached it. On phones that's the bottom
+// edge of the sticky bar; on desktop, a line near the top of the screen.
+const entryEls = [...list.querySelectorAll(".entry")];
+const panelEl = document.querySelector(".panel");
+const narrow = window.matchMedia("(max-width: 880px)");
+function syncPanel() {
+  const line = narrow.matches ? panelEl.getBoundingClientRect().bottom + 8 : innerHeight * 0.3;
+  let cur = -1;
+  for (const el of entryEls) {
+    if (el.getBoundingClientRect().top <= line) cur = Number(el.dataset.i); else break;
+  }
+  setPanel(cur);
 }
+let syncQueued = false;
+const queueSync = () => { if (!syncQueued) { syncQueued = true; requestAnimationFrame(() => { syncQueued = false; syncPanel(); }); } };
+window.addEventListener("scroll", queueSync, { passive: true });
+window.addEventListener("resize", queueSync);
+syncPanel();
 
 // ----- Chain of custody -----
 const chain = [
