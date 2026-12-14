@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap">
 <style>
 /* Layout: a solemn museum chronicle on a snowy night. Hero with the glowing relic,
-   the Covenant, then a two-column chronicle where a sticky custody panel tracks
-   the Rod as you scroll, then the ledger of bearers. Deliberately dark-only. */
+   the Hall of Bearers, the Covenant, then a two-column chronicle where a sticky
+   custody panel tracks the Rod as you scroll, then the chain of custody. Deliberately dark-only. */
 :root {
   --night: #0c1422;
   --night-2: #131f33;
@@ -95,7 +95,7 @@ a { color: var(--gold); }
 .timer { font-family: var(--mono); font-size: clamp(22px, 3vw, 30px); font-variant-numeric: tabular-nums; color: var(--snow); letter-spacing: 0.02em; }
 .timer small { font-size: 13px; color: var(--frost); letter-spacing: 0.12em; text-transform: uppercase; margin-right: 10px; }
 
-.relic-stage { display: grid; justify-items: center; gap: 12px; position: relative; }
+.relic-stage { display: grid; justify-items: center; gap: 12px; position: relative; padding-top: 12px; }
 .relic-btn {
   appearance: none; background: none; border: 0; padding: 10px 30px; cursor: pointer; position: relative; color: inherit;
 }
@@ -108,11 +108,20 @@ a { color: var(--gold); }
 .relic .halo { animation: halo 3s ease-in-out infinite; transform-origin: 60px 22px; }
 .relic-btn.blessed .relic { animation: blessed 1.6s cubic-bezier(.2,.8,.2,1); }
 .relic-btn.blessed::before { animation: flare 1.8s ease-out; }
-.hallelujah {
-  position: absolute; top: 4%; left: 50%; translate: -50% 0; font-family: var(--display); font-size: clamp(30px, 4vw, 44px);
-  color: var(--gold); pointer-events: none; opacity: 0; white-space: nowrap; text-shadow: 0 0 18px rgba(217,174,85,0.6);
+.speech {
+  position: absolute; top: 0; left: 50%; z-index: 3; width: min(290px, calc(100vw - 48px));
+  translate: -50% -35%; padding: 14px 18px 15px; border-radius: 16px;
+  background: var(--snow); color: var(--night); box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  display: grid; gap: 4px; text-align: left; pointer-events: none;
+  opacity: 0; scale: 0.6; transform-origin: 50% 100%; transition: opacity .18s, scale .28s cubic-bezier(.2,1.6,.4,1);
 }
-.hallelujah.go { animation: rise 2.4s ease-out; }
+.speech::after {
+  content: ""; position: absolute; left: 50%; bottom: -11px; translate: -50% 0;
+  border: 12px solid transparent; border-bottom: 0; border-top-color: var(--snow);
+}
+.speech.show { opacity: 1; scale: 1; }
+.speech .greet { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.05; color: var(--holly); }
+.speech .quip { font-size: 18px; line-height: 1.3; font-style: italic; }
 .plinth {
   font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--frost); text-align: center;
   border-top: 1px solid var(--gold-dim); padding-top: 10px; max-width: 260px;
@@ -175,6 +184,8 @@ a { color: var(--gold); }
 .panel .holder { font-family: var(--body); font-style: italic; font-size: 40px; line-height: 1; color: var(--gold); }
 .panel .meta { font-family: var(--mono); font-size: 13px; color: var(--frost); line-height: 1.5; }
 .panel .meta b { color: var(--snow); font-weight: 400; }
+.panel .hon { font-style: italic; font-size: 18px; line-height: 1.3; color: var(--snow); }
+.custody-now .hon { font-style: italic; color: var(--gold); }
 .track { display: flex; flex-wrap: wrap; gap: 5px; }
 .track span { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--gold-dim); transition: background .3s; }
 .track span.on { background: var(--gold-dim); }
@@ -228,16 +239,25 @@ a { color: var(--gold); }
 .chain .q .node i { border-color: var(--holly); border-style: dashed; }
 
 /* ---------- Hall of Bearers ---------- */
-.ledger-wrap { overflow-x: auto; }
-.ledger { width: 100%; border-collapse: collapse; min-width: 560px; }
-.ledger th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--frost); padding: 0 14px 12px 0; border-bottom: 1px solid var(--gold-dim); }
-.ledger td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-.ledger .nm { font-size: 24px; white-space: nowrap; }
-.ledger .ct { font-family: var(--body); font-weight: 500; font-size: 30px; color: var(--gold); width: 1%; white-space: nowrap; padding-right: 22px; font-variant-numeric: tabular-nums; }
-.ledger .yrs { font-family: var(--mono); font-size: 13.5px; color: var(--frost); white-space: nowrap; }
-.ledger .hon { font-style: italic; color: var(--frost); }
-.ledger tr.top .nm { color: var(--gold); font-weight: 600; }
-.ledger tr.zero .ct { color: var(--holly); }
+.bearers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.plaque {
+  display: grid; gap: 8px; align-content: start; padding: 18px 20px 16px;
+  background: var(--night-2); border: 1px solid var(--rule); border-radius: 3px; min-width: 0;
+}
+.plaque .top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.plaque .nm { font-size: 30px; line-height: 1; }
+.plaque .ct { font-size: 26px; font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plaque .hon { font-style: italic; font-size: 20px; line-height: 1.3; color: var(--gold); text-wrap: balance; }
+.plaque .yrs { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em; color: var(--frost); }
+.plaque.wide { grid-column: span 2; }
+.plaque.champ { border-color: var(--gold); background: linear-gradient(135deg, rgba(217,174,85,0.14), var(--night-2) 60%); }
+.plaque.champ .nm { font-size: 40px; color: var(--gold); font-weight: 600; }
+.plaque.champ .hon { font-size: 24px; color: var(--snow); }
+.plaque.champ .ct { font-size: 36px; }
+.plaque.zero .ct { color: var(--holly); }
+.plaque.zero .nm { font-style: italic; }
+@media (max-width: 960px) { .bearers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bearers { grid-template-columns: minmax(0, 1fr); } .plaque.wide { grid-column: auto; } }
 
 /* ---------- Footer ---------- */
 .foot { margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; color: var(--frost); }
@@ -258,6 +278,8 @@ a { color: var(--gold); }
   .panel .mini { width: 26px; grid-row: span 2; }
   .panel .label, .panel .track, .panel .meta-extra { display: none; }
   .panel .holder { font-size: 24px; }
+  .panel .hon { font-size: 14px; color: var(--frost); }
+  .panel .mini { grid-row: span 3; }
   .panel .meta { font-size: 12px; }
   .covenant { grid-template-columns: minmax(0, 1fr); }
   .seal { position: absolute; top: -26px; right: 14px; width: 84px; height: 84px; font-size: 30px; }
@@ -339,6 +361,7 @@ img { max-width: 100%; }
       <div class="custody-now" aria-live="polite">
         <span class="label">Current custodian</span>
         <span class="who"><strong>Craig</strong>, received from Kelsey on Dec 14, 2025, hidden in a bunny backpack</span>
+        <span class="hon">Craig the Thrice-Chosen, Keeper of the Rod</span>
         <span class="timer"><small>Held for</small><span id="timer">364 days 00:00:00</span></span>
       </div>
     </div>
@@ -346,9 +369,9 @@ img { max-width: 100%; }
     <div class="relic-stage">
       <button class="relic-btn" id="relicBtn" type="button" aria-label="Behold the Rod">
         <svg class="relic" viewBox="0 0 120 220" role="img" aria-label="The Rod, glowing, with a halo"><use href="#rod"/></svg>
-        <span class="hallelujah" id="hallelujah" aria-hidden="true">Hallelujah</span>
       </button>
-      <span class="behold">Click to behold</span>
+      <div class="speech" id="speech" role="status" aria-live="polite"><span class="greet" id="greet"></span><span class="quip" id="quip"></span></div>
+      <span class="behold">Click the Rod. It has words for you.</span>
       <p class="plinth"><b>THE ROD</b><br>Black, silicone, enduring.<br>In circulation since 2010</p>
     </div>
   </header>
@@ -361,9 +384,18 @@ img { max-width: 100%; }
     <div class="stat"><span class="n">1</span><span class="k">Horse head</span></div>
   </section>
 
-  <section class="sec" id="covenant">
+  <section class="sec" id="hall">
     <div class="sec-head">
       <p class="eyebrow">Article the First</p>
+      <h2>The Hall of Bearers</h2>
+      <p>Everyone the Rod has found, with the titles they earned, ranked by how many times it found them.</p>
+    </div>
+    <ol class="bearers" id="bearers"></ol>
+  </section>
+
+  <section class="sec" id="covenant">
+    <div class="sec-head">
+      <p class="eyebrow">Article the Second</p>
       <h2>The Covenant</h2>
       <p>The laws that govern the Rod. They have never been amended and they never will be.</p>
     </div>
@@ -382,7 +414,7 @@ img { max-width: 100%; }
 
   <section class="sec" id="chronicle">
     <div class="sec-head">
-      <p class="eyebrow">Article the Second</p>
+      <p class="eyebrow">Article the Third</p>
       <h2>The Passages</h2>
       <p>Every recorded handoff, in order. Where the archive is silent, we say so.</p>
     </div>
@@ -392,6 +424,7 @@ img { max-width: 100%; }
         <svg class="mini" id="mini" viewBox="0 0 120 220" aria-hidden="true"><use href="#rod"/></svg>
         <span class="label">In the custody of</span>
         <span class="holder" id="pHolder">Nobody yet</span>
+        <span class="hon" id="pHon">The Rod has not yet arrived</span>
         <span class="meta" id="pMeta">Dec 17, 2009 · <b>The world is innocent</b></span>
         <span class="meta meta-extra" id="pPass">Before the first passage</span>
         <div class="track" id="pTrack" aria-hidden="true"></div>
@@ -403,26 +436,13 @@ img { max-width: 100%; }
 
   <section class="sec" id="chain">
     <div class="sec-head">
-      <p class="eyebrow">Article the Third</p>
+      <p class="eyebrow">Article the Fourth</p>
       <h2>Chain of Custody</h2>
       <p>The full lineage in one breath.</p>
     </div>
     <ol class="chain" id="chainLine"></ol>
   </section>
 
-  <section class="sec" id="hall">
-    <div class="sec-head">
-      <p class="eyebrow">Article the Fourth</p>
-      <h2>The Hall of Bearers</h2>
-      <p>Everyone who has ever received the Rod, ranked by how many times it found them.</p>
-    </div>
-    <div class="ledger-wrap">
-      <table class="ledger">
-        <thead><tr><th>Times</th><th>Bearer</th><th>Years</th><th>Honorific</th></tr></thead>
-        <tbody id="ledger"></tbody>
-      </table>
-    </div>
-  </section>
 
   <footer class="foot">
     <span>Maintained by the Secret Snowman Historical Society</span>
@@ -502,6 +522,7 @@ const HONORIFICS = {
   Kelsey: "Couturier of the White Dress",
   Zack: "The Originator. Has never received it. Yet.",
 };
+const honor = n => HONORIFICS[n] || "";
 
 const ROMAN = n => [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((s,[v,r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -553,6 +574,7 @@ const track = document.getElementById("pTrack");
 track.innerHTML = "<span></span>".repeat(OFFICIAL);
 const dots = [...track.children];
 const pHolder = document.getElementById("pHolder");
+const pHon = document.getElementById("pHon");
 const pMeta = document.getElementById("pMeta");
 const pPass = document.getElementById("pPass");
 const mini = document.getElementById("mini");
@@ -563,15 +585,18 @@ function setPanel(i) {
   active = i;
   if (i < 0) {
     pHolder.textContent = "Nobody yet";
+    pHon.textContent = "The Rod has not yet arrived";
     pMeta.innerHTML = "Dec 17, 2009 · <b>The world is innocent</b>";
     pPass.textContent = "Before the first passage";
   } else if (i >= TOTAL) {
     pHolder.textContent = "???";
+    pHon.textContent = "Destiny awaits";
     pMeta.innerHTML = `Dec 2026 · <b>From ${esc(last.to)}</b>`;
     pPass.textContent = `Passage ${ROMAN(OFFICIAL + 1)}, pending`;
   } else {
     const p = PASSAGES[i];
     pHolder.textContent = p.to;
+    pHon.textContent = honor(p.to);
     pMeta.innerHTML = `${esc(p.date)} · from <b>${esc(p.from)}</b>`;
     pPass.textContent = p.era ? "Before Cock (B.C.)" : `Passage ${ROMAN(i)} of ${ROMAN(OFFICIAL)}`;
   }
@@ -594,7 +619,7 @@ document.getElementById("chainLine").innerHTML =
   chain.map(c => `<li class="${c.name === "Craig" ? "craig" : ""}${c.name === "Zack" ? "zack" : ""}"><span class="yr">${esc(c.yr)}</span><span class="node"><i></i></span><span class="nm">${esc(c.name)}</span></li>`).join("")
   + '<li class="q"><span class="yr">2026</span><span class="node"><i></i></span><span class="nm">?</span></li>';
 
-// ----- Hall of Bearers -----
+// ----- Hall of Bearers (the champion and Zack span two columns so the grid stays full) -----
 const tally = new Map();
 PASSAGES.forEach((p, i) => {
   const yr = p.date.match(/\d{4}/)[0];
@@ -605,13 +630,16 @@ PASSAGES.forEach((p, i) => {
 const rows = [...tally.values()].sort((a, b) => b.years.length - a.years.length || a.first - b.first);
 const maxCt = rows[0].years.length;
 rows.push({ name: PASSAGES[0].from, years: [], zero: true });
-document.getElementById("ledger").innerHTML = rows.map(r => `
-  <tr class="${r.years.length === maxCt ? "top" : ""}${r.zero ? " zero" : ""}">
-    <td class="ct">${r.years.length}</td>
-    <td class="nm">${esc(r.name)}</td>
-    <td class="yrs">${r.years.length ? r.years.join(", ") : "Never"}</td>
-    <td class="hon">${esc(HONORIFICS[r.name] || "")}</td>
-  </tr>`).join("");
+document.getElementById("bearers").innerHTML = rows.map(r => {
+  const n = r.years.length;
+  const cls = ["plaque", n === maxCt ? "champ wide" : "", r.zero ? "zero wide" : ""].join(" ").trim();
+  return `
+  <li class="${cls}">
+    <div class="top-row"><span class="nm">${esc(r.name)}</span><span class="ct">×${n}</span></div>
+    <p class="hon">${esc(honor(r.name))}</p>
+    <p class="yrs">${n ? r.years.join(" · ") : "Never received"}</p>
+  </li>`;
+}).join("");
 
 // ----- Live custody timer -----
 const since = new Date(2025, 11, 14, 18, 0, 0);
@@ -626,14 +654,83 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-// ----- Behold: spin, glow, sparks -----
+// ----- Behold: the Rod spins, sparkles, and speaks -----
+const GREETINGS = [
+  "Merry Christmas!", "Ho ho ho!", "Season’s greetings!", "Happy holidays!", "Merry Snowmas!",
+  "Feliz Navidad!", "Joyeux Noël!", "’Tis the season!", "Happy New Year!", "Deck the halls!",
+  "Peace on earth!", "Warmest wishes!", "Joy to the world!", "Fa la la la la!", "Cheers, everyone!",
+  "Goodwill to all bearers!", "Happy Hanukkah too!", "Stay cozy!",
+];
+const QUIPS = [
+  "I’ve been glued to a horse head. Nothing scares me now.",
+  "Craig, we have to stop meeting like this.",
+  "Please return me to my bunny backpack.",
+  "I miss the white dress. I looked incredible.",
+  "Do not put me back in the cage.",
+  "Rule II is non-negotiable.",
+  "Somebody please check on Greg.",
+  "Zack. Call me.",
+  "I am not a substitute for a real gift.",
+  "I go where I am needed.",
+  "I’m not sexual. I’m sentimental.",
+  "I’ve spent more holidays with you people than with my own family.",
+  "Still waiting on my own stocking.",
+  "The teddy bear and I don’t talk anymore.",
+  "Grow-a-weiner kit? I’m already fully grown, thank you.",
+  "Silicone and proud.",
+  "The gift that keeps on giving. Literally.",
+  "Snake in a can was a career low.",
+  "2012 was supposed to be the apocalypse. It was just Luis.",
+  "Naughty or nice, you might get me anyway.",
+  "Open your presents carefully this year.",
+  "I’ve been inside more boxes than a delivery driver.",
+  "Mitch delivered me during a pandemic. I’m an essential worker.",
+  "I still remember the combination.",
+  "Who’s next? Don’t all volunteer at once.",
+  "I’ve been regifted sixteen times and I’ve never felt more loved.",
+  "Jack sent me back to Craig in a year. Rude.",
+  "Nobody was happy at that White Elephant. Least of all me.",
+  "Bow optional. Dignity also optional.",
+  "Please wrap me in something warmer this time.",
+  "I would like to travel by sleigh next year.",
+  "You’re all on my list.",
+  "Devin, happy birthday. Again. Still.",
+  "Kelsey, the bunny backpack was a bold choice. I respect it.",
+];
+const CLINGY = [
+  "Okay, that’s enough touching.",
+  "Personal space, please. It’s the holidays.",
+  "You clicked me {n} times. Craig would be proud.",
+  "I’m starting to think you like me.",
+];
 const relicBtn = document.getElementById("relicBtn");
-const hal = document.getElementById("hallelujah");
+const speech = document.getElementById("speech");
+const greetEl = document.getElementById("greet");
+const quipEl = document.getElementById("quip");
+let clicks = 0, lastG = -1, lastQ = -1, hideTimer = 0;
+const pick = (arr, last) => { let k; do { k = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && k === last); return k; };
+function speak() {
+  clicks++;
+  lastG = pick(GREETINGS, lastG);
+  let quip;
+  if (clicks >= 10 && Math.random() < 0.3) {
+    quip = CLINGY[Math.floor(Math.random() * CLINGY.length)].replace("{n}", clicks);
+  } else {
+    lastQ = pick(QUIPS, lastQ);
+    quip = QUIPS[lastQ];
+  }
+  greetEl.textContent = GREETINGS[lastG];
+  quipEl.textContent = quip;
+  speech.classList.remove("show"); void speech.offsetWidth; speech.classList.add("show");
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => speech.classList.remove("show"), 5000);
+}
 relicBtn.addEventListener("click", () => {
-  relicBtn.classList.remove("blessed"); hal.classList.remove("go");
+  relicBtn.classList.remove("blessed");
   void relicBtn.offsetWidth;
-  relicBtn.classList.add("blessed"); hal.classList.add("go");
+  relicBtn.classList.add("blessed");
   burst();
+  speak();
 });
 
 // ----- Snow -----
